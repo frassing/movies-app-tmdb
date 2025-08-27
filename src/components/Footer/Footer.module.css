@@ -1,0 +1,11 @@
+.footer {
+	background-color: var(--primary);
+	color: var(--text-d);
+	padding: 12px;
+	text-align: center;
+}
+
+.footer :first-child {
+	font-weight: 500;
+	margin-bottom: 6px;
+}

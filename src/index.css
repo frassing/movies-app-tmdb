@@ -1,0 +1,19 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+:root {
+	--primary: #ffae00e3;
+	--hover-primary: #ffae00a8;
+	--bg: #1a1a1a;
+	--text-d: #000;
+	--text-l: #fff;
+}
+
+body {
+	background-color: var(--bg);
+	color: var(--text-l);
+	font-family: 'Segoe UI', Roboto, Oxygen, 'Open Sans', sans-serif;
+}
