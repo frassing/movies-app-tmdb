@@ -1,0 +1,32 @@
+.searchBarContainer {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	justify-self: center;
+	margin: 20px 0;
+	width: 60%;
+	gap: 10px
+}
+
+.input {
+	padding: 10px 6px;
+	border: 1px solid #3f3f3f;
+	background-color: rgb(37, 37, 37);
+	border-radius: 3px;
+	color: #fff;
+	flex-grow: 1;
+}
+
+.buttonSearch {
+	background-color: var(--primary);
+	border: none;
+	padding: 12px;
+	border-radius: 3px;
+	font-weight: 700;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.buttonSearch:hover {
+	background-color: var(--hover-primary);
+}

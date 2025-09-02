@@ -1,0 +1,53 @@
+.card {
+	background-color: #00000084;
+	width: 300px;
+	border: 2px solid #242424;
+	border-radius: 5px;
+	margin: 4px;
+	text-align: center;
+	box-shadow: 2px 0 4px #00000034;
+	overflow: hidden;
+	position: relative;
+}
+
+.card:hover {
+		box-shadow: 1px 1px 8px #00000093;
+}
+
+.card img {
+	width: 100%;
+}
+
+.cardDescription {
+	padding: 16px 6px 10px;
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	background-image: linear-gradient(transparent 10%, black 20%);
+}
+
+.cardTitle {
+	margin: 18px 0 5px;
+	font-size: 1.1em;
+}
+
+.cardDescription p {
+	font-size: 1.1em;
+	margin-bottom: 3px;
+}
+
+.buttonDetails {
+	background-color: var(--primary);
+	color: #000;
+	font-weight: 600;
+	padding: 8px 12px;
+	cursor: pointer;
+	border: none;
+	border-radius: 5px;
+	margin: 4px 0;
+}
+
+.buttonDetails:hover, .buttonDetails:focus-within {
+	background-color: var(--hover-primary);
+}

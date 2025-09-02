@@ -1,0 +1,7 @@
+.cardsContainer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 25px;
+	justify-content: center;
+	margin: 10px auto;
+}

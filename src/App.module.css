@@ -1,0 +1,29 @@
+.tabs {
+	display: flex;
+	justify-content: space-between;
+	padding: 0 10px;
+	align-items: center;
+}
+
+.tabs button {
+	background-color: transparent;
+	border: 1px solid var(--primary);
+	border-bottom: transparent;
+	padding: 10px 18px;
+	font-size: 1.1em;
+	font-weight: 600;
+	color: #fff;
+	cursor: pointer;
+	width: 100%;
+	border-radius: 10px 10px 0 0 ;
+}
+
+.tabs button.active {
+	background-color: var(--primary);
+}
+
+.tabsContent {
+	margin: 0 10px 40px;
+	border: 1px solid var(--primary);
+	min-height: calc(100vh - 40vh);
+}
