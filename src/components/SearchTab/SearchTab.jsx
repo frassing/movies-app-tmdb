@@ -3,7 +3,7 @@ import styles from './SearchTab.module.css'
 import CardsContainer from '../CardsContainer/CardsContainer'
 import Pagination from '../Pagination/Pagination'
 
-function SearchTab({ searchResults, page, onPageChange }) {
+function SearchTab({ searchResults, page, onPageChange, onOpenDetails }) {
 	const [ showResults, setShowResults ] = useState(false)
 	const resultsExist = searchResults.results != null
 	
@@ -22,7 +22,7 @@ function SearchTab({ searchResults, page, onPageChange }) {
 					<Pagination onPageChange={onPageChange} totalPages={searchResults.totalPages}/>
 				</div>
 
-				<CardsContainer movies={searchResults.results}/>
+				<CardsContainer movies={searchResults.results} onOpenDetails={onOpenDetails}/>
 			</section>
 		)
 	} else {

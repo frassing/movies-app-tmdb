@@ -1,0 +1,141 @@
+.overlay {
+	position: fixed;
+	top: 0;
+	background-color: #000000ef;
+	width: 100%;
+	height: 100%;
+	display: none;
+}
+
+.overlay.open {
+	display: initial;
+}
+
+.modalElement {
+	position: absolute;
+	top: 10%;
+	left: 50%;
+	transform: translateX(-50%);
+	min-width: 80vw;
+	min-height: 50vh;
+	border-radius: 8px;
+	border: none;
+	box-shadow: 2px 3px 15px #0000004d;
+	background-color: rgba(27, 27, 27, 0.952);
+	padding: 16px;
+	color: inherit;
+}
+
+.modalElement picture {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.modalHeader {
+	display: flex;
+	justify-content: space-between;
+	border-bottom: 1px solid var(--primary);
+	padding-bottom: 8px;
+	margin-bottom: 8px;
+	gap:10px;
+	align-items: flex-start;
+}
+
+/* Botão fechar modal */
+.modalHeader button {
+	background-color: transparent;
+	color: inherit;
+	border: none;
+	font-size: 1.2em;
+	cursor: pointer;
+}
+
+.columnSection {
+	display: flex;
+	gap: 16px;
+	justify-content: space-between;
+	align-items: center;
+	margin: 10px 0;
+}
+
+.averageScore {
+	background-color: var(--primary);
+	padding: 4px 10px;
+	text-align: center;
+	color: var(--text-d);
+}
+
+.favoriteBtn {
+	border: 1px solid var(--primary);
+	color: var(--primary);
+	padding: 10px;
+	background-color: transparent;
+	cursor: pointer;
+	border-radius: 4px;
+	transition: all .2s;
+	font-size: 1em;
+	letter-spacing: 0.8px;
+}
+
+.favoriteBtn:hover {
+	background-color: var(--primary);
+	color: var(--text-d);
+}
+
+.contentGroup {
+	margin: 8px auto;
+}
+
+.contentGroup>h4{
+	text-transform: uppercase;
+	letter-spacing: .055em;
+	font-weight: 600;
+}
+
+.genreName:not(:last-child)::after {
+	content: ", ";
+}
+
+.castList {
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 24px;
+	margin-top: 8px;
+}
+
+.castList li {
+	margin-top: 8px;
+	max-width: 180px;
+}
+
+.castList li img {
+	border-radius: 50%;
+	aspect-ratio: 1/1;
+	width: 150px;
+	object-fit: cover;
+}
+
+
+@media (min-width: 730px) {
+	.modalContent {
+		display: grid;
+		grid-template-columns: 300px 1fr;
+		grid-template-rows: auto auto;
+		column-gap: 16px;
+	}
+
+	.columnSection {
+		margin: 0;
+	}
+
+	.cast {
+		grid-column-start: 1;
+		grid-column-end: 3;
+		width: 100%;
+	}
+
+}
