@@ -1,10 +1,11 @@
+import styles from './App.module.css'
+import { useEffect, useState } from 'react'
 import Header from './components/Header/Header'
 import Footer from './components/Footer/Footer'
-import SearchTab from './components/SearchTab/SearchTab'
 import SearchBar from './components/SearchBar/SearchBar'
-import { useEffect, useState } from 'react'
-import styles from './App.module.css'
-import DetailsModal from './components/DetailsModal/DetailsModal'
+import MovieDetailsModal from './components/MovieDetailsModal/MovieDetailsModal'
+import SearchTab from './components/SearchTab/SearchTab'
+import FavoritesTab from './components/FavoritesTab/FavoritesTab'
 
 const API_KEY = import.meta.env.VITE_API_KEY
 const options = {
@@ -25,6 +26,10 @@ function App() {
   const [movieDetails, setMovieDetails] = useState([])
   const [showModal, setShowModal] = useState(false)
 
+  const [favorites, setFavorites] = useState(
+    () => JSON.parse(localStorage.getItem('filmesFavoritos') ?? '[]')
+  )
+
   const handlePageChange = (type, max = 1) => {
     if (type == 'prev' && page > 1) {
       setPage(page - 1)
@@ -42,11 +47,25 @@ function App() {
     setCurrSearch(inputValue.trim())
   }
 
+  const handleToggleFavorite = (movie) => {
+    const newFavorite = { id: movie.id, title: movie.title, release_date: movie.release_date, poster_path: movie.poster_path }
+    let newList = null
+    const alreadyExists = favorites.some((favMovie) => favMovie.id == movie.id)
+
+    if (alreadyExists) {
+      newList = favorites.filter((favMovie) => favMovie.id != movie.id)
+    } else {
+      newList = favorites.concat(newFavorite)
+    }
+    localStorage.setItem('filmesFavoritos', JSON.stringify(newList))
+    setFavorites(newList)
+  }
+
   const handleMovieDetails = (id) => {
     const movie = getMovieDetails(id)
     if (movie) {
       setTimeout(() => {
-        setShowModal(true) 
+        setShowModal(true)
         scrollTo(0, 0)
       }, 600)
     }
@@ -54,13 +73,13 @@ function App() {
 
   const getMovieDetails = async (id) => {
     await fetch(`https://api.themoviedb.org/3/movie/${id}?append_to_response=credits&language=pt-br`, options)
-    .then(res => res.json())
-    .then(data => {
-      const cast = data.credits.cast.filter(p => p.order < 12)
-      const director = data.credits.crew.filter(p => p.job == 'Director')
-      setMovieDetails({...data, director: director, cast: cast})
-    })
-    .catch(err => console.log('Erro:', err.message))
+      .then(res => res.json())
+      .then(data => {
+        const cast = data.credits.cast.filter(p => p.order < 12)
+        const director = data.credits.crew.filter(p => p.job == 'Director')
+        setMovieDetails({ ...data, director: director, cast: cast })
+      })
+      .catch(err => console.log('Erro:', err.message))
   }
 
   useEffect(() => {
@@ -89,15 +108,6 @@ function App() {
 
   }, [currSearch, page])
 
-
-  // useEffect(() => {
-  //   setSearchResults({totalPages: 0, totalResults: 0, results: null})
-  //   setInputValue('')
-  //   setPage(1)
-  //   setCurrSearch('')
-
-  // }, [activeTab])
-
   return (
     <>
       <Header />
@@ -107,14 +117,15 @@ function App() {
         <button type="button" className={activeTab == 'search' ? `${styles.active}` : undefined} onClick={() => setActiveTab('search')}>Pesquisar</button>
         <button type="button" className={activeTab == 'favorites' ? `${styles.active}` : undefined} onClick={() => setActiveTab('favorites')}>Favoritos</button>
       </div>
+
       <section className={styles.tabsContent}>
         {activeTab == 'search' ?
           <SearchTab page={page} searchResults={searchResults} onPageChange={handlePageChange} onOpenDetails={handleMovieDetails} />
           :
-          <h1>Favoritos</h1>}
+          <FavoritesTab favorites={favorites} onOpenDetails={handleMovieDetails} />}
       </section>
       <Footer />
-      <DetailsModal isOpen={showModal} movie={movieDetails} handleCloseModal={() => setShowModal(false)} />
+      <MovieDetailsModal isOpen={showModal} movie={movieDetails} onToggleFavorite={handleToggleFavorite} handleCloseModal={() => setShowModal(false)} favorites={favorites} />
     </>
   )
 }

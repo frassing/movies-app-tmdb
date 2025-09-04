@@ -1,6 +1,7 @@
-import styles from './DetailsModal.module.css'
+import styles from './MovieDetailsModal.module.css'
 
-function DetailsModal({ isOpen, handleCloseModal, movie }) {
+function MovieDetailsModal({ isOpen, handleCloseModal, movie, onToggleFavorite, favorites }) {
+	const isFavorite = favorites.some((item) => item.id == movie.id)
 	return (
 		<>
 			<div className={`${isOpen ? `${styles.overlay} ${styles.open}` : `${styles.open}`}`}></div>
@@ -13,7 +14,7 @@ function DetailsModal({ isOpen, handleCloseModal, movie }) {
 
 				<section className={styles.modalContent}>
 					{movie.poster_path && <picture className={styles.row}>
-						<img src={'https://image.tmdb.org/t/p/w300' + movie.poster_path} alt={movie.title} />
+						<img src={'https://image.tmdb.org/t/p/w300' + movie.poster_path} alt={movie} />
 					</picture>}
 
 					<div>
@@ -22,7 +23,7 @@ function DetailsModal({ isOpen, handleCloseModal, movie }) {
 								<h4>Média:</h4>
 								<p>{movie.vote_average}</p>
 							</hgroup>
-							<button className={styles.favoriteBtn} type='button' onClick={() => console.log('favoritar filme', movie.id)}>Favoritar</button>
+							<button className={styles.favoriteBtn} type='button' onClick={() => onToggleFavorite(movie)}>{isFavorite ? 'Desfavoritar' : 'Favoritar'}</button>
 						</div>
 
 						{movie.overview && <hgroup className={styles.contentGroup}>
@@ -59,4 +60,4 @@ function DetailsModal({ isOpen, handleCloseModal, movie }) {
 
 }
 
-export default DetailsModal
+export default MovieDetailsModal
